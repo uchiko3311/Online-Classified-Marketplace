@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import SwapApp from "./Swap/SwapApp.jsx";
 import "./ui/ui.css";
 import MainMenu from "./ui/MainMenu.jsx";
 import GameCanvas from "./ui/GameCanvas.jsx";
@@ -7,6 +8,14 @@ import Settings from "./ui/Settings.jsx";
 import { loadSave } from "./game/save/save.js";
 
 export default function App() {
+  return window.location.pathname.startsWith("/swap") ? (
+    <SwapApp />
+  ) : (
+    <DriveGameApp />
+  );
+}
+
+function DriveGameApp() {
   const [screen, setScreen] = useState("menu"); // menu | playing | garage | settings
   const [save, setSave] = useState(() => loadSave());
   const [openMapInitial, setOpenMapInitial] = useState(false);
