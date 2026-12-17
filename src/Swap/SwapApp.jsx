@@ -84,18 +84,25 @@ function Header({ compact, query, setQuery, tab, onSearch, language, onLanguage,
   );
 
   return (
-    <header className={`swap-header ${compact ? "swap-header--compact" : "swap-header--home"}`}>
-      <div className="swap-header__side">
-        <button className="swap-icon-button" type="button" onClick={onMenu} aria-label={t.menu}><SwapIcon name="menu" size={21} /></button>
-        {compact && <SwapLogo compact />}
-      </div>
-      {compact ? <div className="swap-header__search">{form}</div> : <div className="swap-header__home-brand"><SwapLogo /></div>}
-      <div className="swap-header__side swap-header__side--end">
-        {!compact && <div className="swap-header__languages"><button type="button" className={language === "ka" ? "is-current" : ""} onClick={() => onLanguage("ka")}>ქართული</button><span aria-hidden="true">|</span><button type="button" className={language === "en" ? "is-current" : ""} onClick={() => onLanguage("en")}>English</button></div>}
-        <button className="swap-icon-button" type="button" onClick={onAccount} aria-label={t.account} title={t.account}><SwapIcon name="account" size={21} /></button>
-      </div>
-      {!compact && <div className="swap-home-search">{form}</div>}
-    </header>
+    <>
+      <header className={`swap-header ${compact ? "swap-header--compact" : "swap-header--home"}`}>
+        <div className="swap-header__side">
+          <button className="swap-icon-button" type="button" onClick={onMenu} aria-label={t.menu}><SwapIcon name="menu" size={21} /></button>
+          {compact && <SwapLogo compact />}
+        </div>
+        {compact && <div className="swap-header__search">{form}</div>}
+        <div className="swap-header__side swap-header__side--end">
+          <button className="swap-icon-button" type="button" onClick={onAccount} aria-label={t.account} title={t.account}><SwapIcon name="account" size={21} /></button>
+        </div>
+      </header>
+      {!compact && (
+        <main className="swap-home-main">
+          <h1 className="swap-home-logo" aria-label="Swap.ge"><SwapLogo /></h1>
+          <div className="swap-home-search">{form}</div>
+          <div className="swap-home-languages"><button type="button" onClick={() => onLanguage("ka")} className={language === "ka" ? "is-current" : ""}>ქართული</button><span aria-hidden="true">|</span><button type="button" onClick={() => onLanguage("en")} className={language === "en" ? "is-current" : ""}>English</button></div>
+        </main>
+      )}
+    </>
   );
 }
 
@@ -294,13 +301,7 @@ export default function SwapApp() {
     <div className="swap-site" lang={language}>
       <div className={`swap-shell ${home ? "swap-shell--home" : "swap-shell--content"}`}>
         <Header compact={!home} query={draft} setQuery={setDraft} tab={route.tab} onSearch={handleSearch} language={language} onLanguage={setLanguage} onMenu={() => setMenuOpen(true)} onAccount={() => setAccountOpen((value) => !value)} onPhotos={handlePhotos} onVoice={handleVoice} voiceState={voiceState} t={t} />
-        {home ? <>
-          <main className="swap-home-main">
-            <div className="swap-home-logo"><SwapLogo /></div>
-            <p className="swap-home-hint">{language === "ka" ? "მოძებნე ვებზე" : "Search the web"}</p>
-            <div className="swap-home-languages"><button type="button" onClick={() => setLanguage("ka")} className={language === "ka" ? "is-current" : ""}>ქართული</button><span>|</span><button type="button" onClick={() => setLanguage("en")} className={language === "en" ? "is-current" : ""}>English</button></div>
-          </main>
-        </> : page !== "home" ? <main className="swap-content-main">{page === "settings" ? <SettingsContent language={language} onLanguage={setLanguage} dark={dark} onToggleTheme={toggleTheme} /> : <LegalContent page={page} language={language} />}</main> : <main className="swap-content-main swap-results-main">
+        {home ? null : page !== "home" ? <main className="swap-content-main">{page === "settings" ? <SettingsContent language={language} onLanguage={setLanguage} dark={dark} onToggleTheme={toggleTheme} /> : <LegalContent page={page} language={language} />}</main> : <main className="swap-content-main swap-results-main">
           <nav className="swap-tabs" aria-label={language === "ka" ? "ძიების კატეგორიები" : "Search categories"} role="tablist">
             {TABS.map((tab) => <a key={tab} role="tab" aria-selected={route.tab === tab} className={`swap-tab ${route.tab === tab ? "is-active" : ""}`} href={makeSearchUrl(route.query, tab)} onClick={(event) => { event.preventDefault(); go(route.query, tab); }}>{t[tab]}</a>)}
           </nav>

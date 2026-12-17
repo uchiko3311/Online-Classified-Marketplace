@@ -11,7 +11,7 @@ body.swap-body { margin: 0; min-width: 320px; overflow-x: hidden; font-family: '
 .swap-shell { min-height: 100dvh; display: flex; flex-direction: column; background: var(--swap-bg); }
 .swap-shell--home { min-height: 100dvh; }
 .swap-header { display: grid; align-items: center; grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr) minmax(110px, 1fr); min-height: 64px; padding: 0 28px; position: relative; z-index: 2; }
-.swap-header--home { padding-top: 12px; }
+.swap-header--home { display: flex; justify-content: space-between; padding-top: 12px; }
 .swap-header__side { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .swap-header__side--end { justify-content: flex-end; }
 .swap-header__home-brand { grid-column: 2; grid-row: 1; justify-self: center; }
@@ -45,8 +45,9 @@ body.swap-body { margin: 0; min-width: 320px; overflow-x: hidden; font-family: '
 .swap-search__tool.is-selected { color: var(--swap-blue) !important; }
 .swap-search--compact { height: 44px; max-width: 640px; }
 .swap-search--compact input { font-size: 14px; }
-.swap-home-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 270px; padding: 44px 24px 80px; }
-.swap-home-logo .swap-logo { font-size: clamp(52px, 7vw, 68px); letter-spacing: -4px; }
+.swap-home-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px 56px; }
+.swap-home-logo { margin: 0 0 22px; font-size: inherit; font-weight: inherit; line-height: 1; }
+.swap-home-logo .swap-logo { font-size: clamp(46px, 7vw, 60px); letter-spacing: -3px; }
 .swap-home-hint { margin: 22px 0 0; color: var(--swap-muted); font-size: 13px; }
 .swap-home-languages { display: flex; gap: 9px; align-items: center; margin-top: 28px; color: var(--swap-muted); font-size: 12px; }
 .swap-footer { margin-top: auto; min-height: 52px; padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--swap-muted); background: var(--swap-soft); font-size: 12px; }
